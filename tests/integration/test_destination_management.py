@@ -8,6 +8,7 @@ the API, both while the relay is stopped and while it is running.
 from __future__ import annotations
 
 import time
+from collections import Counter
 from typing import Any
 
 from fastapi.testclient import TestClient
@@ -303,3 +304,55 @@ class TestDestinationWhileRunning:
 
         finally:
             _stop_relay(api_client)
+
+
+# ---------------------------------------------------------------------------
+# Tests: /metrics follows the running Relay's destinations
+# ---------------------------------------------------------------------------
+
+
+def _scrape(client: TestClient, prefix: str) -> dict[str, float]:
+    """The ``/metrics`` samples whose name starts with *prefix*."""
+    resp = client.get("/metrics")
+    assert resp.status_code == 200
+    samples = (line.rsplit(" ", 1) for line in resp.text.splitlines())
+    return {s[0]: float(s[1]) for s in samples if s[0].startswith(prefix)}
+
+
+def _dest_series(client: TestClient) -> dict[str, int]:
+    """How many per-destination series each destination has."""
+    return dict(
+        Counter(
+            name.partition('destination="')[2].partition('"')[0]
+            for name in _scrape(client, "sp_rtk_base_dest_")
+        )
+    )
+
+
+class TestDestinationMetrics:
+    """``/metrics`` has series only for the running Relay's destinations
+    (rtk_development#232)."""
+
+    def test_series_follow_stop_and_a_removed_destination(
+        self, api_client: TestClient, source_sim: TCPSourceSimulator
+    ) -> None:
+        _configure_input(api_client, "127.0.0.1", source_sim.port)
+        _add_tcp_destination(api_client, "A", TCP_DEST_PORT_A)
+        _add_tcp_destination(api_client, "B", TCP_DEST_PORT_B)
+
+        _start_relay(api_client)
+        assert _dest_series(api_client) == {"A": 6, "B": 6}
+
+        # The running Relay keeps a deleted destination until it restarts.
+        _delete_destination(api_client, "B")
+        assert _dest_series(api_client) == {"A": 6, "B": 6}
+
+        _stop_relay(api_client)
+        assert _scrape(api_client, "sp_rtk_base_relay_running") == {
+            "sp_rtk_base_relay_running": 0.0
+        }
+        assert _dest_series(api_client) == {}
+
+        _start_relay(api_client)
+        assert _dest_series(api_client) == {"A": 6}
+        _stop_relay(api_client)

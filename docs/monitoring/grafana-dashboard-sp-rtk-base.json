@@ -3136,7 +3136,7 @@
               }
             }
           ],
-          "noValue": "No Destinations",
+          "noValue": "No Destinations (none configured, or Relay stopped)",
           "decimals": 2,
           "color": {
             "mode": "thresholds"
@@ -3152,6 +3152,18 @@
           }
         },
         "overrides": [
+          {
+            "matcher": {
+              "id": "byRegexp",
+              "options": "/^(Connected|Bytes\\/s|Messages\\/s|Drops\\/s|Queue depth|Errors\\/s)$/"
+            },
+            "properties": [
+              {
+                "id": "noValue",
+                "value": "—"
+              }
+            ]
+          },
           {
             "matcher": {
               "id": "byName",
@@ -3616,6 +3628,6 @@
   "timezone": "browser",
   "title": "SP-Base \u00b7 Unified Base Station Overview",
   "uid": "sp-rtk-base-overview",
-  "version": 6,
+  "version": 7,
   "weekStart": ""
 }

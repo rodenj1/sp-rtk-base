@@ -455,3 +455,26 @@ class TestNotApplicableAndNoReading:
         # The legend's value is the latest one, so a current No reading
         # (NaN) reads as such rather than the last good median.
         assert graph["options"]["legend"]["calcs"] == ["last"]
+
+
+class TestDestinationsTable:
+    def test_empty_table_and_empty_cells_read_differently(self) -> None:
+        [panel] = [
+            p
+            for p in _panels(_dashboard()["panels"])
+            if p["title"] == "Destinations" and p["type"] == "table"
+        ]
+        config = panel["fieldConfig"]
+        assert (
+            config["defaults"]["noValue"]
+            == "No Destinations (none configured, or Relay stopped)"
+        )
+        # Grafana falls back to the default for an empty cell too.
+        [organize] = [t for t in panel["transformations"] if t["id"] == "organize"]
+        columns = set(organize["options"]["renameByName"].values()) - {"Destination"}
+        [pattern] = [
+            o["matcher"]["options"]
+            for o in config["overrides"]
+            if {"id": "noValue", "value": "—"} in o["properties"]
+        ]
+        assert {c for c in columns if re.search(pattern.strip("/"), c)} == columns

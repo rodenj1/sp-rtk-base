@@ -9,7 +9,7 @@ Commit messages follow [Conventional Commits 1.0.0](https://www.conventionalcomm
 the changelog can be regenerated automatically via `uv run cz bump`.
 
 
-## Unreleased
+## v0.15.2 (2026-12-01)
 
 ### Fixed
 

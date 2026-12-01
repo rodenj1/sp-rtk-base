@@ -22,6 +22,11 @@ from sp_rtk_base.models.network_link_models import (
     StationReading,
     WifiReading,
 )
+from tests.e2e.hover import (
+    expect_no_tooltip_on_hover,
+    expect_tooltip_gone_while_hovered,
+    hover_when_still,
+)
 
 # Two samples and a refresh, with room to spare.
 SOON_MS = 8000
@@ -345,13 +350,15 @@ def test_a_disconnected_wifi_link_shows_a_dash_with_why_on_hover(
 
     expect(strength).to_contain_text("—", timeout=SOON_MS)
     expect(strength).not_to_contain_text("dBm")
-    strength.hover()
+    hover_when_still(strength)
     expect(page.locator(".q-tooltip")).to_have_text("Wi-Fi is disconnected.")
 
     # Reconnected while still hovered: the reason goes, leaving no bubble.
     _write(network_links, reading(WLAN0, WLAN0_ASSOCIATED))
     expect(strength).to_contain_text("Good", timeout=SOON_MS)
-    expect(page.locator(".q-tooltip")).to_have_count(0)
+    expect_tooltip_gone_while_hovered(strength)
+    # Nor does hovering again open one.
+    expect_no_tooltip_on_hover(strength)
 
 
 @pytest.mark.e2e
@@ -374,6 +381,4 @@ def test_a_metric_with_nothing_to_explain_shows_no_tooltip_on_hover(
     expect(page.get_by_test_id("network-link-wlan0-strength")).to_contain_text(
         "Good", timeout=SOON_MS
     )
-    metric.hover()
-    page.wait_for_timeout(1000)  # past Quasar's tooltip show delay
-    expect(page.locator(".q-tooltip")).to_have_count(0)
+    expect_no_tooltip_on_hover(metric)

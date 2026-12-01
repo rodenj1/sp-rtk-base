@@ -9,6 +9,14 @@ Commit messages follow [Conventional Commits 1.0.0](https://www.conventionalcomm
 the changelog can be regenerated automatically via `uv run cz bump`.
 
 
+## v0.15.1 (2026-12-01)
+
+### Fixed
+
+- **Hovering a Dashboard metric that has nothing to explain no longer opens
+  an empty grey tooltip** (#303), e.g. Traffic or Address on the Network
+  card. Metrics with a reason to show, such as a "—", still show it.
+
 ## v0.15.0 (2026-11-25)
 
 The Portal agent changes in this release (the held tunnel, its reconnects

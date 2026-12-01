@@ -9,6 +9,20 @@ Commit messages follow [Conventional Commits 1.0.0](https://www.conventionalcomm
 the changelog can be regenerated automatically via `uv run cz bump`.
 
 
+## Unreleased
+
+### Fixed
+
+- **`/metrics` no longer keeps reporting Destinations the Relay doesn't
+  have** (rtk_development#232). After a Stop, or a Start without a deleted
+  Destination, its `sp_rtk_base_dest_*` series kept their last values until
+  the app restarted, so `sp_rtk_base_dest_connected` could read 1 with the
+  Relay stopped. They now have series only for the running Relay's
+  Destinations. An alert for a stopped Relay should use
+  `sp_rtk_base_relay_running`. The Grafana dashboard's Destinations table
+  says it's empty because none are configured or the Relay is stopped:
+  import it again to get that.
+
 ## v0.15.1 (2026-12-01)
 
 ### Fixed

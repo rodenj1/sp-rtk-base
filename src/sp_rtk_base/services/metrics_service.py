@@ -249,7 +249,9 @@ class MetricsService:
         self.chunks_distributed.set(status.chunks_distributed)
         self.frames_parsed.set(status.frames_parsed)
 
-        # Per-destination
+        # Per-destination: cleared first, so a destination the Relay no
+        # longer has doesn't keep its last values (rtk_development#232).
+        self._clear_destinations()
         for dest in status.destinations:
             name = dest.name
             self.dest_connected.labels(destination=name).set(1 if dest.connected else 0)
@@ -260,6 +262,18 @@ class MetricsService:
             )
             self.dest_errors.labels(destination=name).set(dest.errors)
             self.dest_queue_depth.labels(destination=name).set(dest.queue_depth)
+
+    def _clear_destinations(self) -> None:
+        """Drop every per-destination series."""
+        for gauge in (
+            self.dest_connected,
+            self.dest_bytes_sent,
+            self.dest_messages_sent,
+            self.dest_messages_dropped,
+            self.dest_errors,
+            self.dest_queue_depth,
+        ):
+            gauge.clear()
 
     def update_signal_quality(self, reading: SignalQualityReading | None) -> None:
         """Set the Signal Quality gauges from *reading* (``None``: no data)."""
@@ -310,6 +324,8 @@ class MetricsService:
 
         Called when the relay engine is not running so the ``/metrics``
         endpoint still returns valid Prometheus data with zeroed gauges.
+        The per-destination gauges have no series: a stopped Relay has no
+        destinations.
         """
         self.relay_running.set(0)
         self.relay_uptime_seconds.set(0)
@@ -320,3 +336,4 @@ class MetricsService:
         self.total_destinations.set(0)
         self.chunks_distributed.set(0)
         self.frames_parsed.set(0)
+        self._clear_destinations()

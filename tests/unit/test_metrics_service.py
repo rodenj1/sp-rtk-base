@@ -108,6 +108,25 @@ def _get_labelled_gauge(
     raise ValueError(f"Metric '{name}' with labels {labels} not found")
 
 
+_DEST_METRICS = (
+    "sp_rtk_base_dest_connected",
+    "sp_rtk_base_dest_bytes_sent",
+    "sp_rtk_base_dest_messages_sent",
+    "sp_rtk_base_dest_messages_dropped",
+    "sp_rtk_base_dest_errors",
+    "sp_rtk_base_dest_queue_depth",
+)
+
+
+def _dest_series(registry: CollectorRegistry) -> dict[str, dict[str, float]]:
+    """Every per-destination series: metric name -> destination -> value."""
+    return {
+        metric.name: {s.labels["destination"]: s.value for s in metric.samples}
+        for metric in registry.collect()
+        if metric.name.startswith("sp_rtk_base_dest_")
+    }
+
+
 # ---------------------------------------------------------------------------
 # Tests: Construction
 # ---------------------------------------------------------------------------
@@ -276,6 +295,25 @@ class TestPerDestinationMetrics:
         assert alpha == 100.0
         assert beta == 200.0
 
+    def test_a_destination_gone_from_the_status_has_no_series(self) -> None:
+        svc = MetricsService()
+        both = [_make_destination_status("A"), _make_destination_status("B")]
+        svc.update_from_status(_make_relay_status(destinations=both))
+        a = _make_destination_status(
+            "A",
+            connected=False,
+            bytes_sent=1,
+            messages_sent=2,
+            messages_dropped=3,
+            errors=4,
+            queue_depth=5,
+        )
+        svc.update_from_status(_make_relay_status(destinations=[a]))
+        assert _dest_series(svc.registry) == {
+            name: {"A": float(value)}
+            for name, value in zip(_DEST_METRICS, (0, 1, 2, 3, 4, 5))
+        }
+
 
 # ---------------------------------------------------------------------------
 # Tests: update_idle
@@ -314,3 +352,18 @@ class TestUpdateIdle:
         svc.update_idle()
         assert _get_gauge_value(svc.registry, "sp_rtk_base_active_destinations") == 0.0
         assert _get_gauge_value(svc.registry, "sp_rtk_base_total_destinations") == 0.0
+
+    def test_idle_leaves_no_destination_series(self) -> None:
+        svc = MetricsService()
+        svc.update_from_status(_make_relay_status())
+        svc.update_idle()
+        assert _dest_series(svc.registry) == {name: {} for name in _DEST_METRICS}
+
+    def test_destination_series_return_after_idle(self) -> None:
+        svc = MetricsService()
+        svc.update_from_status(_make_relay_status())
+        svc.update_idle()
+        svc.update_from_status(_make_relay_status())
+        series = _dest_series(svc.registry)
+        assert set(series) == set(_DEST_METRICS)
+        assert all(set(values) == {"test-dest"} for values in series.values())

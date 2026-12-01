@@ -99,7 +99,10 @@ From the top:
      relative dB; CPU busy and memory used % on one 0–100 axis; CPU
      temperature with the 70 °C amber and 80 °C red lines;
    - a Destinations table: connected, bytes/s, messages/s, drops/s, queue
-     depth and errors/s.
+     depth and errors/s. Empty with no Destination configured or the Relay
+     stopped. The rates look back 5 minutes, so a Destination the Relay no
+     longer has can keep its row that long, with **—** under Connected and
+     Queue depth.
 4. **Logs · base:** a collapsed row per selected base with its
    `sp-rtk-base.service` logs (needs Loki, see [Logs](#logs-optional)).
    Grafana's classic dashboard rows can't nest, so the Logs rows follow
@@ -204,6 +207,12 @@ The current metric surface covers:
   - `sp_rtk_base_dest_messages_dropped`
   - `sp_rtk_base_dest_errors`
   - `sp_rtk_base_dest_queue_depth`
+
+  These have series only for the running Relay's Destinations: none while
+  the Relay is stopped, and none for a Destination it no longer has (one
+  deleted while the Relay runs stays until the Relay stops). So an alert on
+  `sp_rtk_base_dest_connected == 0` doesn't fire for a stopped Relay; use
+  `sp_rtk_base_relay_running == 0` for that.
 - Destination counts: `sp_rtk_base_active_destinations`, `sp_rtk_base_total_destinations`
 - Signal Quality (how well the antenna hears the satellites, exactly as the
   dashboard and survey-in card show it, in both modes):

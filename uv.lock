@@ -2921,11 +2921,11 @@ wheels = [
 
 [[package]]
 name = "pynmeagps"
-version = "1.1.4"
+version = "1.2.2"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/21/71/714e5ded86d4eec1f2eda543af1b4aa1992ae29ae09c5cfcd61ecef24fbd/pynmeagps-1.1.4.tar.gz", hash = "sha256:edcfc1a5fb413d3b487943dca515308379c5f6d666c1ed8940454c5c61fa084d", size = 97493, upload-time = "2026-04-27T07:03:54.688Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/01/f9/5a00e40b99a74e44a8cf080d8c62aa374a9ef48cad4c4784c02bc7841e5c/pynmeagps-1.2.2.tar.gz", hash = "sha256:664b9a77bea7bbcdcdd0654e8d0f7d72f3f6683c6d26c69f8e41ff1349ec7649", size = 102287, upload-time = "2026-12-21T14:09:45.743Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/79/b4/74205f3ca69f70d31daead938c02c18dbefc7f37ed0a30ccf00a7d4cbb69/pynmeagps-1.1.4-py3-none-any.whl", hash = "sha256:e57d0728a23076cc600107bc228febf3af6a9b75a993445719d765c324dfbaf4", size = 63623, upload-time = "2026-04-27T07:03:53.017Z" },
+    { url = "https://files.pythonhosted.org/packages/38/97/3a251a8287cbcedd2f0874ce0494a33272b94158525e1318ba46d98320ea/pynmeagps-1.2.2-py3-none-any.whl", hash = "sha256:801f88eb5e6b84a11aad9525e9111f90a34012359a526a6db056664c5943f81a", size = 65566, upload-time = "2026-12-21T14:09:44.621Z" },
 ]
 
 [[package]]
@@ -2944,14 +2944,14 @@ wheels = [
 
 [[package]]
 name = "pyrtcm"
-version = "1.1.12"
+version = "1.2.4"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pynmeagps" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/be/99/9f87002c6c26a8e6d671f99244d87efcb3d3f27b4559ca368e8541bbe9c9/pyrtcm-1.1.12.tar.gz", hash = "sha256:dfc86ae158c901e56d296e02f00b7886c4dbc5b453380c67b8722678ab8eb68e", size = 100598, upload-time = "2026-03-21T16:34:29.039Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/67/e8/468bcbb4b70e8ba87aa53954a59d430475cbc184c0461dd8bbad68085069/pyrtcm-1.2.4.tar.gz", hash = "sha256:7ebbb0227aa3a000928806f6755d74c37aecb9b986354e6019cd024747e6827a", size = 103389, upload-time = "2026-12-14T08:24:07.602Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/84/e8/02570e158b2467e8c1aa40377ae82dd325129174d378ad468a23da2047c1/pyrtcm-1.1.12-py3-none-any.whl", hash = "sha256:0162ee5f8ef75666165f3261febd741f3ae6d0d295af665fcbf11986f8d9ba8e", size = 42784, upload-time = "2026-03-21T16:34:27.863Z" },
+    { url = "https://files.pythonhosted.org/packages/c4/f6/4c575549b0710195f853b7c0d9d1b6910fa89a494a49426cd75aaec22745/pyrtcm-1.2.4-py3-none-any.whl", hash = "sha256:788d83a4ac95d43d873cbf389935f8c12b84d2fd845ddb57e9fa066c875ed7aa", size = 44885, upload-time = "2026-12-14T08:24:06.418Z" },
 ]
 
 [[package]]
@@ -3186,15 +3186,15 @@ asyncio-client = [
 
 [[package]]
 name = "pyubx2"
-version = "1.3.0"
+version = "1.4.3"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "pynmeagps" },
     { name = "pyrtcm" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/30/3f/5d391d58d640d68a89c0724b8da7eb5fd5a89e253de7f4283bdafa225f18/pyubx2-1.3.0.tar.gz", hash = "sha256:b6f212b799d6ff16263fc1a32daeddb565ea4dca2604a26623b9a83c7a035989", size = 172705, upload-time = "2026-04-30T22:03:58.617Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/a9/46/e361bd4091a5d876820e29b1ce4f196a7d7a11b34173b04defd657a86d33/pyubx2-1.4.3.tar.gz", hash = "sha256:ed9cdf4866818f31e0d08aa5e5a3fa190523e51d7952742422fd835c821cba51", size = 180651, upload-time = "2026-12-20T09:41:32.582Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/d0/dc/543490e1f560ee6c2252b51046bc2e9537f3eda5cd6bad4571922d33f306/pyubx2-1.3.0-py3-none-any.whl", hash = "sha256:df10c3367d760bf3e302b881a2d67e1a12a783bcf7fb5f7b73b2a9cc26ee7e2d", size = 76853, upload-time = "2026-04-30T22:03:56.755Z" },
+    { url = "https://files.pythonhosted.org/packages/94/b3/7619af6ca1c9f0d4f8f1b9cca4e113e1287ba052e523787300d69c624432/pyubx2-1.4.3-py3-none-any.whl", hash = "sha256:d82c79c869a94a8b8c8b64db9235fe6409ca0f053c23fbef4fbb3053548fbf39", size = 80522, upload-time = "2026-12-20T09:41:31.168Z" },
 ]
 
 [[package]]
@@ -3404,12 +3404,12 @@ requires-dist = [
     { name = "nicegui", specifier = ">=3.9.0" },
     { name = "packaging", specifier = ">=24" },
     { name = "pydantic", specifier = ">=2.12.5" },
-    { name = "pyrtcm", specifier = ">=1.1.12" },
+    { name = "pyrtcm", specifier = ">=1.2.4" },
     { name = "pyserial", specifier = ">=3.5" },
     { name = "python-engineio", specifier = ">=4.13.2" },
     { name = "python-multipart", specifier = ">=0.0.31" },
     { name = "python-socketio", specifier = ">=5.16.2" },
-    { name = "pyubx2", specifier = ">=1.2.43" },
+    { name = "pyubx2", specifier = ">=1.4.3" },
     { name = "pyyaml", specifier = ">=6.0.3" },
     { name = "sp-rtk-base-relay", specifier = ">=4.3.0,<5" },
     { name = "sp-rtk-portal-protocol", specifier = ">=0.10.0,<1" },

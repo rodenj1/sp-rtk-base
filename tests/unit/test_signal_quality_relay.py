@@ -295,14 +295,14 @@ def test_msm4_and_msm7_for_one_constellation_stay_one_epoch() -> None:
 
 # pyrtcm maps an MSM satellite-mask index to a PRN from its own tables and
 # returns a placeholder ('N/A', or a name such as 'GIOVE-A') for indices
-# outside them, e.g. GLONASS slots above 24 (#285).
+# outside them, e.g. GLONASS slots above 29 (#285; 25-29 map from pyrtcm 1.2.4).
 _GLONASS_L1_L2 = {2: 50.0, 8: 48.0}
 
 
 @pytest.mark.parametrize(
     ("message_number", "valid", "unmappable"),
     [
-        (1084, {sv: _GLONASS_L1_L2 for sv in range(1, 9)}, 25),  # 'N/A'
+        (1084, {sv: _GLONASS_L1_L2 for sv in range(1, 9)}, 30),  # 'N/A'
         (1094, {sv: {2: 50.0, 14: 48.0} for sv in range(1, 9)}, 51),  # 'GIOVE-A'
     ],
 )
@@ -329,7 +329,7 @@ def test_an_msm_whose_only_cell_is_unmappable_still_closes_the_epoch() -> None:
         0,
         [
             msm_frame(1074, gps, more_follow=True),
-            msm_frame(1084, {25: {2: 45.0}}),  # the epoch's last MSM
+            msm_frame(1084, {30: {2: 45.0}}),  # the epoch's last MSM
         ],
     )
 
@@ -367,7 +367,7 @@ def test_a_skipped_cell_is_logged_at_debug_with_its_message_and_signal(
     caplog: pytest.LogCaptureFixture,
 ) -> None:
     relay = _relay_mode()
-    cells = {**{sv: _GLONASS_L1_L2 for sv in range(1, 9)}, 25: {2: 45.0}}
+    cells = {**{sv: _GLONASS_L1_L2 for sv in range(1, 9)}, 30: {2: 45.0}}
 
     with caplog.at_level("DEBUG", logger="sp_rtk_base.services.signal_quality.msm"):
         relay.at(0, [msm_frame(1084, cells)])

@@ -1403,7 +1403,11 @@ class UbloxDriver(GpsReceiverDriver):
         for _ in range(_MAX_READ_ATTEMPTS):
             try:
                 raw, parsed = reader.read()  # type: ignore[misc]
-                if parsed is not None and hasattr(parsed, "identity"):
+                if (
+                    parsed is not None
+                    and not isinstance(parsed, str)
+                    and hasattr(parsed, "identity")
+                ):
                     if parsed.identity == "CFG-GNSS":
                         return self._parse_cfg_gnss(parsed)
             except Exception:
@@ -1965,7 +1969,11 @@ class UbloxDriver(GpsReceiverDriver):
             for _ in range(_MAX_READ_ATTEMPTS):
                 try:
                     raw, parsed = reader.read()  # type: ignore[misc]
-                    if parsed is not None and hasattr(parsed, "identity"):
+                    if (
+                        parsed is not None
+                        and not isinstance(parsed, str)
+                        and hasattr(parsed, "identity")
+                    ):
                         if parsed.identity == "NAV-PVT":
                             return self._parse_nav_pvt(parsed)
                 except Exception:
@@ -2331,7 +2339,11 @@ class UbloxDriver(GpsReceiverDriver):
         for _ in range(_MAX_READ_ATTEMPTS):
             try:
                 raw, parsed = reader.read()  # type: ignore[misc]
-                if parsed is not None and hasattr(parsed, "identity"):
+                if (
+                    parsed is not None
+                    and not isinstance(parsed, str)
+                    and hasattr(parsed, "identity")
+                ):
                     if parsed.identity == "NAV-SVIN":
                         is_valid = bool(getattr(parsed, "valid", 0))
 
@@ -2713,7 +2725,11 @@ class UbloxDriver(GpsReceiverDriver):
 
             try:
                 raw, parsed = reader.read()  # type: ignore[misc]
-                if parsed is not None and hasattr(parsed, "identity"):
+                if (
+                    parsed is not None
+                    and not isinstance(parsed, str)
+                    and hasattr(parsed, "identity")
+                ):
                     saw_frame = True
                     if parsed.identity == "MON-VER":
                         sw_raw = getattr(parsed, "swVersion", b"")

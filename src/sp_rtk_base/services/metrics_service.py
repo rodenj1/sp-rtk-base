@@ -15,6 +15,7 @@ scrape so values are always fresh.
 from __future__ import annotations
 
 import logging
+import platform
 import time
 from collections.abc import Callable
 
@@ -203,14 +204,16 @@ class MetricsService:
             registry=self.registry,
         )
 
-        # Build version: info-style, always present.
+        # Build version and Python version: info-style, always present.
         self.build_info = Gauge(
             f"{ns}_build_info",
-            "Installed sp-rtk-base version (always 1)",
-            ["version"],
+            "Installed sp-rtk-base version and the Python running it (always 1)",
+            ["version", "python_version"],
             registry=self.registry,
         )
-        self.build_info.labels(version=__version__).set(1)
+        self.build_info.labels(
+            version=__version__, python_version=platform.python_version()
+        ).set(1)
 
         # The standard process_* metrics, read from this app's own process
         # on each scrape: the one collect-on-scrape exception.

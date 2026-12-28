@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
 
 import pytest
@@ -44,7 +44,7 @@ def _green() -> Any:
             for s in VerificationStage.ordered()
         },
         rfcomm_channel=1,
-        verified_at=datetime(2026, 1, 1, tzinfo=timezone.utc),
+        verified_at=datetime(2026, 1, 1, tzinfo=UTC),
     )
 
 
@@ -52,7 +52,9 @@ def _green() -> Any:
 def client_for() -> Any:
     def _build(service: StubService) -> TestClient:
         app = create_api_app()
-        if not any(r.path.endswith("/bluetooth/test") for r in app.routes):  # type: ignore[attr-defined]
+        # FastAPI >= 0.16x keeps included routers as wrappers in app.routes
+        # (no .path), so ask the schema which paths are actually served.
+        if "/api/input/bluetooth/test" not in app.openapi()["paths"]:
             app.include_router(bluetooth_router)
         app.dependency_overrides[get_bluetooth_verification_service] = lambda: service
         return TestClient(app)

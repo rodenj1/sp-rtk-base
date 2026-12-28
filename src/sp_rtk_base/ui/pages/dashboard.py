@@ -909,9 +909,7 @@ def dashboard_page() -> None:
                 });
             })();
             """
-            container_id = f"c{event_log.id}"
-            event_log._props["id"] = container_id  # type: ignore[attr-defined]
-            ui.run_javascript(js_code.replace("%CONTAINER_ID%", container_id))
+            ui.run_javascript(js_code.replace("%CONTAINER_ID%", event_log.html_id))
 
         async def _start_relay() -> None:
             """Start the relay engine using saved config."""

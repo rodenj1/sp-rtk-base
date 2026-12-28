@@ -1,6 +1,6 @@
 Please follow these development rules.
 
-Use Python 3.10 or greater development standards
+Use Python 3.11 or greater development standards
 Use python Type hints
 Follow pep8 Standards
 Targeting greater than 90% unit test code coverage

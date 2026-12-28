@@ -9,9 +9,9 @@ name: Release
 # Pipeline:
 #   1. verify-version  — fail if the release tag != pyproject.toml version
 #   2. lint            — same gates as ci.yml
-#   3. test (matrix)   — Python 3.10 / 3.11 / 3.12 / 3.13
+#   3. test (matrix)   — Python 3.11 / 3.12 / 3.13
 #   4. build           — uv build + twine check; upload dist/ artifact
-#   5. smoke           — pip-install the wheel into a plain Python 3.10 venv,
+#   5. smoke           — pip-install the wheel into a plain Python 3.11 venv,
 #                        dependencies (sp-rtk-portal-protocol too) from PyPI
 #   6. publish-pypi    — pypa/gh-action-pypi-publish via OIDC
 #   7. github-release-assets
@@ -145,7 +145,7 @@ jobs:
         run: uv run pylint --exit-zero src
 
   # ------------------------------------------------------------------
-  # Unit tests — matrix across Python 3.10, 3.11, 3.12, 3.13
+  # Unit tests — matrix across Python 3.11, 3.12, 3.13
   # ------------------------------------------------------------------
   test:
     name: Test (Python ${{ matrix.python-version }})
@@ -154,7 +154,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.10", "3.11", "3.12", "3.13"]
+        python-version: ["3.11", "3.12", "3.13"]
     steps:
       - name: Checkout
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
@@ -244,14 +244,14 @@ jobs:
 
   # ------------------------------------------------------------------
   # Install the wheel the way a base does: a plain venv (no uv, so no
-  # [tool.uv.sources]) on the oldest supported Python (3.10: Ubuntu 22.04;
-  # Pi OS Bookworm has 3.11), dependencies from the real PyPI.  No
+  # [tool.uv.sources]) on the oldest supported Python (3.11: Pi OS Bookworm;
+  # Trixie bases run 3.13), dependencies from the real PyPI.  No
   # checkout, so only dist/ is on hand.  Fails if a dependency, such as
   # the sp-rtk-portal-protocol version this release needs, isn't on PyPI
   # yet (see docs/release-process.md).
   # ------------------------------------------------------------------
   smoke:
-    name: Smoke-test the wheel (Python 3.10, pip)
+    name: Smoke-test the wheel (Python 3.11, pip)
     runs-on: ubuntu-latest
     needs: [verify-version, build]
     steps:
@@ -261,10 +261,10 @@ jobs:
           name: dist
           path: dist/
 
-      - name: Install Python 3.10
+      - name: Install Python 3.11
         uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
         with:
-          python-version: "3.10"
+          python-version: "3.11"
 
       - name: Install the wheel into a fresh venv
         env:

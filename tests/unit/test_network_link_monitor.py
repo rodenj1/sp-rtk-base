@@ -119,7 +119,7 @@ def _reading(
     *interfaces: InterfaceReading,
     addresses: tuple[AddressReading, ...] | None = None,
     source: str | None = None,
-    wifi: tuple[WifiReading, ...] | None | Literal["associated if up"] = (
+    wifi: tuple[WifiReading, ...] | Literal["associated if up"] | None = (
         "associated if up"
     ),
 ) -> HostReading:

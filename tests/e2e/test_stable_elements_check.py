@@ -13,9 +13,9 @@ from playwright.sync_api import Page
 
 from tests.e2e.stable_elements import assert_same_elements, snapshot
 
-_PAGE = """<div id="c1" data-testid="card">
-  <div id="c2" class="row" data-testid="row-a"><span id="c3" class="dot">a</span></div>
-  <span id="c4" class="label">Total</span>
+_PAGE = """<div id="ng-1" data-testid="card">
+  <div id="ng-2" class="row" data-testid="row-a"><span id="ng-3" class="dot">a</span></div>
+  <span id="ng-4" class="label">Total</span>
   <span id="not-nicegui">x</span>
 </div>"""
 
@@ -26,21 +26,21 @@ def test_a_deleted_element_is_named_by_its_testid_classes_and_text(
 ) -> None:
     page.set_content(_PAGE)
     baseline = snapshot(page)
-    assert baseline.ids == {"c1", "c2", "c3", "c4"}
+    assert baseline.ids == {"ng-1", "ng-2", "ng-3", "ng-4"}
 
-    page.evaluate("document.getElementById('c2').remove()")
+    page.evaluate("document.getElementById('ng-2').remove()")
     page.evaluate(
-        "document.getElementById('c1').insertAdjacentHTML("
-        "'beforeend', '<b id=\"c5\" class=\"new\">fresh</b>')"
+        "document.getElementById('ng-1').insertAdjacentHTML("
+        "'beforeend', '<b id=\"ng-5\" class=\"new\">fresh</b>')"
     )
     with pytest.raises(AssertionError) as failure:
         assert_same_elements(baseline, snapshot(page), "refresh 3")
 
     message = str(failure.value)
     assert "refresh 3: 1 elements created, 2 deleted" in message
-    assert "created c5 (inside testid='card') class='new' text='fresh'" in message
-    assert "deleted c2 (testid='row-a') class='row' text='a'" in message
-    assert "deleted c3 (inside testid='row-a') class='dot' text='a'" in message
+    assert "created ng-5 (inside testid='card') class='new' text='fresh'" in message
+    assert "deleted ng-2 (testid='row-a') class='row' text='a'" in message
+    assert "deleted ng-3 (inside testid='row-a') class='dot' text='a'" in message
     assert "reloaded" not in message
 
 
@@ -48,7 +48,7 @@ def test_a_deleted_element_is_named_by_its_testid_classes_and_text(
 def test_text_changes_alone_pass(page: Page) -> None:
     page.set_content(_PAGE)
     baseline = snapshot(page)
-    page.evaluate("document.getElementById('c4').textContent = 'Total: 5'")
+    page.evaluate("document.getElementById('ng-4').textContent = 'Total: 5'")
     assert_same_elements(baseline, snapshot(page), "refresh 1")
 
 

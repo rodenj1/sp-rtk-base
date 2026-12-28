@@ -317,7 +317,7 @@ uv run pyright src/
 - **E2E tests**: 12 Playwright browser suites
 - **Coverage**: ≥90% gate on measured code (NiceGUI UI pages, shared layout/components, and `cli/config_audit.py` excluded — they can't be meaningfully unit-tested and are covered by e2e instead)
 - **Pyright (strict)**: 0 errors, 0 warnings
-- **Python**: 3.10+ with modern type hints (`dict`, `list`, `X | None`)
+- **Python**: 3.11+ with modern type hints (`dict`, `list`, `X | None`)
 
 ### Project Structure
 

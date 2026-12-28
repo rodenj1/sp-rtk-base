@@ -116,6 +116,7 @@ relay_service = RelayService()
 config_service = ConfigService()
 event_bridge = EventBridge(relay_service)
 
+
 # FastAPI dependency injection
 def get_relay_service() -> RelayService:
     return relay_service

@@ -8,7 +8,7 @@ page. The page is left with rendering; the wording is decided here.
 
 from __future__ import annotations
 
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import pytest
 
@@ -219,19 +219,19 @@ class TestCountdown:
     """The Green is a promise with a short life, and it says how short."""
 
     def test_it_counts_whole_seconds_remaining(self) -> None:
-        now = datetime(2026, 1, 1, tzinfo=timezone.utc)
+        now = datetime(2026, 1, 1, tzinfo=UTC)
         assert countdown_label(now + timedelta(seconds=30), now=now) == "30s"
 
     def test_it_rounds_up_so_it_never_shows_zero_while_valid(self) -> None:
-        now = datetime(2026, 1, 1, tzinfo=timezone.utc)
+        now = datetime(2026, 1, 1, tzinfo=UTC)
         assert countdown_label(now + timedelta(seconds=0.2), now=now) == "1s"
 
     def test_an_expired_green_has_no_countdown(self) -> None:
-        now = datetime(2026, 1, 1, tzinfo=timezone.utc)
+        now = datetime(2026, 1, 1, tzinfo=UTC)
         assert countdown_label(now - timedelta(seconds=1), now=now) is None
 
     def test_the_exact_moment_of_expiry_has_no_countdown(self) -> None:
-        now = datetime(2026, 1, 1, tzinfo=timezone.utc)
+        now = datetime(2026, 1, 1, tzinfo=UTC)
         assert countdown_label(now, now=now) is None
 
 

@@ -9,7 +9,7 @@ from __future__ import annotations
 import asyncio
 import json
 from collections.abc import Iterator
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
@@ -28,7 +28,7 @@ from sp_rtk_base.update.state import UpdateFiles, UpdateStatus, Versions
 from tests.fixtures.fake_github import FakeGitHub, Web
 from tests.fixtures.fake_pypi import FakePyPI
 
-CHECKED_AT = datetime(2026, 10, 7, 9, 12, tzinfo=timezone.utc)
+CHECKED_AT = datetime(2026, 10, 7, 9, 12, tzinfo=UTC)
 
 
 class Console:

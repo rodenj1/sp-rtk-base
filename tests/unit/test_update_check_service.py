@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import threading
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import pytest
 
@@ -15,7 +15,7 @@ from tests.fixtures.fake_pypi import APP_INDEX, FakePyPI
 
 pytestmark = pytest.mark.asyncio
 
-T0 = datetime(2026, 10, 7, 9, 12, tzinfo=timezone.utc)
+T0 = datetime(2026, 10, 7, 9, 12, tzinfo=UTC)
 
 
 class Clock:

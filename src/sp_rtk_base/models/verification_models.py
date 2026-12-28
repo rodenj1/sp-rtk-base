@@ -9,7 +9,7 @@ different Stages of the one :class:`VerificationStage` vocabulary.
 from __future__ import annotations
 
 from collections.abc import Mapping, Sequence
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from enum import Enum
 from typing import Literal
 
@@ -131,7 +131,7 @@ def build_result(
         The assembled result, with absolute UTC ``verified_at`` /
         ``expires_at`` — the client owns the visible countdown.
     """
-    taken = verified_at or datetime.now(timezone.utc)
+    taken = verified_at or datetime.now(UTC)
     stages = [
         recorded.get(stage, StageResult(stage=stage, status=StageStatus.SKIPPED))
         for stage in (order if order is not None else BLUETOOTH_STAGES)

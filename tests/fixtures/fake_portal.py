@@ -13,7 +13,7 @@ import contextlib
 import itertools
 import json
 from dataclasses import dataclass, field
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from typing import Any
 
 import httpx
@@ -66,7 +66,7 @@ class FakeClock:
     """
 
     def __init__(self) -> None:
-        self.at = datetime(2026, 1, 1, 12, 0, tzinfo=timezone.utc)
+        self.at = datetime(2026, 1, 1, 12, 0, tzinfo=UTC)
         self._sleepers: list[_Sleeper] = []
         self._seq = itertools.count()
 

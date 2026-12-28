@@ -9,7 +9,7 @@ from __future__ import annotations
 import logging
 import os
 from collections.abc import Callable
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
@@ -620,9 +620,7 @@ class ConfigService:
         if incoming.proven_pin is not None:
             fresh = (
                 incoming.pin_proven_at is not None
-                and (
-                    datetime.now(timezone.utc) - incoming.pin_proven_at
-                ).total_seconds()
+                and (datetime.now(UTC) - incoming.pin_proven_at).total_seconds()
                 <= GREEN_TTL_SECONDS
             )
             matches = normalize_pin(incoming.proven_pin) == pin

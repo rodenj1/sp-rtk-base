@@ -24,7 +24,7 @@ import logging
 import os
 import signal
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 # ---------------------------------------------------------------------------
 # Configuration
@@ -49,9 +49,7 @@ class Mountpoint:
     server_writer: asyncio.StreamWriter | None = None
     clients: list[asyncio.StreamWriter] = field(default_factory=list)  # type: ignore[type-arg]
     bytes_received: int = 0
-    created_at: str = field(
-        default_factory=lambda: datetime.now(timezone.utc).isoformat()
-    )
+    created_at: str = field(default_factory=lambda: datetime.now(UTC).isoformat())
 
 
 class MountpointRegistry:
@@ -259,7 +257,7 @@ async def read_request(reader: asyncio.StreamReader) -> NtripRequest | None:
             req.is_sourcetable,
         )
         return req
-    except (asyncio.TimeoutError, ConnectionError, UnicodeDecodeError) as e:
+    except (TimeoutError, ConnectionError, UnicodeDecodeError) as e:
         logger.debug("Request read error: %s", e)
         return None
 
@@ -560,7 +558,7 @@ async def handle_client(
             data = await asyncio.wait_for(reader.read(1024), timeout=60.0)
             if not data:
                 break
-    except (asyncio.TimeoutError, ConnectionError, asyncio.CancelledError):
+    except (TimeoutError, ConnectionError, asyncio.CancelledError):
         pass
     finally:
         registry.remove_client(req.mountpoint, writer)

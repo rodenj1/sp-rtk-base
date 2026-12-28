@@ -10,7 +10,7 @@ from __future__ import annotations
 import json
 import socket
 from collections.abc import Iterator
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import httpx
@@ -42,7 +42,7 @@ def _host_writes(
         "phase": phase,
         "from": {"app": running_app, "relay": RELAY},
         "to": {"app": E2E_UPDATE_APP, "relay": RELAY},
-        "updated_at": (at or datetime.now(timezone.utc)).isoformat(),
+        "updated_at": (at or datetime.now(UTC)).isoformat(),
         **extra,
     }
     (update_dir / "status.json").write_text(json.dumps(status))
@@ -277,7 +277,7 @@ class TestOutcome:
         _host_writes(
             update_dir,
             "requested",
-            at=datetime.now(timezone.utc) - timedelta(seconds=31),
+            at=datetime.now(UTC) - timedelta(seconds=31),
         )
         (update_dir / "request.json").write_text(
             json.dumps({"format": 1, "app": E2E_UPDATE_APP, "relay": RELAY})

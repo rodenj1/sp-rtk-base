@@ -14,7 +14,7 @@ import asyncio
 import errno
 import socket
 from collections.abc import AsyncIterator, Iterator
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
 
 import pytest
@@ -119,7 +119,7 @@ async def test_the_portal_client(
     no_ipv6: DualStackResolver, http_server: tuple[int, list[bytes]]
 ) -> None:
     port, heads = http_server
-    api = PortalApi(f"http://{DUAL}:{port}", now=lambda: datetime.now(timezone.utc))
+    api = PortalApi(f"http://{DUAL}:{port}", now=lambda: datetime.now(UTC))
     try:
         await asyncio.wait_for(api.release(BaseKey.generate()), PROMPTLY_S)
     finally:

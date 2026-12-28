@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
 
 import pytest
@@ -672,7 +672,7 @@ class TestInputProfileProvenPin:
             source="bluetooth",
             config={"mac_address": "AA", "pin": "1234"},
             proven_pin="1234",
-            pin_proven_at=datetime(2026, 1, 1, tzinfo=timezone.utc),
+            pin_proven_at=datetime(2026, 1, 1, tzinfo=UTC),
         )
         relay_cfg = ip.to_relay_config()
         assert "proven_pin" not in relay_cfg.config
@@ -694,7 +694,7 @@ class TestInputProfileProvenPin:
             source="bluetooth",
             config={"mac_address": "AA", "pin": "1234"},
             proven_pin="1234",
-            pin_proven_at=datetime(2026, 1, 1, tzinfo=timezone.utc),
+            pin_proven_at=datetime(2026, 1, 1, tzinfo=UTC),
         )
         cfg = BluetoothConfig(**ip.to_relay_config().config)
         assert cfg.pin == "1234"

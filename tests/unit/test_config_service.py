@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import pytest
@@ -444,7 +444,7 @@ def _bt(
     """A Bluetooth profile, optionally carrying a Proven-PIN record."""
     verified_at = None
     if age_seconds is not None:
-        verified_at = datetime.now(timezone.utc) - timedelta(seconds=age_seconds)
+        verified_at = datetime.now(UTC) - timedelta(seconds=age_seconds)
     return InputProfile(
         source="bluetooth",
         config={"mac_address": mac, "pin": pin},

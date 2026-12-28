@@ -13,7 +13,7 @@ import asyncio
 import ssl
 from collections.abc import AsyncIterator
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
@@ -121,7 +121,7 @@ async def test_the_portal_client_keeps_sni_and_host_on_the_name(
     names = Names()
     api = PortalApi(
         f"https://{HOST}:{port}",
-        now=lambda: datetime.now(timezone.utc),
+        now=lambda: datetime.now(UTC),
         transport=ipv4_transport(names, verify=ca.client_context()),
     )
     try:
@@ -141,7 +141,7 @@ async def test_the_portal_client_forgets_an_address_it_cant_reach(
     names = Names(address="127.0.0.2")  # nothing listens there
     api = PortalApi(
         f"https://{HOST}:{port}",
-        now=lambda: datetime.now(timezone.utc),
+        now=lambda: datetime.now(UTC),
         transport=ipv4_transport(names, verify=ca.client_context()),
     )
     try:

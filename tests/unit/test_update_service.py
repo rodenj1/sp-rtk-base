@@ -8,7 +8,7 @@ in ``status.json``; these tests play the host by writing it.
 from __future__ import annotations
 
 import json
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import pytest
@@ -29,7 +29,7 @@ from sp_rtk_base.update.state import (
 
 RUNNING = Versions(app="0.9.0", relay="4.1.0")
 TARGET = Versions(app="0.10.1", relay="4.2.0")
-T0 = datetime(2026, 10, 7, 14, 0, tzinfo=timezone.utc)
+T0 = datetime(2026, 10, 7, 14, 0, tzinfo=UTC)
 
 
 class Clock:

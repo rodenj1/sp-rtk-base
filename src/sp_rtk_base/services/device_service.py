@@ -12,7 +12,7 @@ from __future__ import annotations
 import asyncio
 import logging
 from collections.abc import Awaitable, Callable
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import TYPE_CHECKING, NamedTuple, Protocol, cast
 
 from sp_rtk_base.models.device_models import (
@@ -452,7 +452,7 @@ class DeviceService:
             await self._after_connect(self._driver)
             # Connected once the console port is read (see _connect_bluetooth).
             self._state = DeviceConnectionState.CONNECTED
-            self._connected_at = datetime.now(tz=timezone.utc)
+            self._connected_at = datetime.now(tz=UTC)
             return info
         except Exception as exc:
             self._state = DeviceConnectionState.ERROR
@@ -545,7 +545,7 @@ class DeviceService:
             # Connected once Identify has read the console port, never
             # before: until then the status would claim it unknown.
             self._state = DeviceConnectionState.CONNECTED
-            self._connected_at = datetime.now(tz=timezone.utc)
+            self._connected_at = datetime.now(tz=UTC)
             self._record_stage(
                 ConnectStageResult(
                     stage=ConnectStage.IDENTIFY,

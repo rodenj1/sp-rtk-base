@@ -49,7 +49,7 @@ import os
 import subprocess
 import sys
 from collections.abc import Callable, Sequence
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 from sp_rtk_base.update.fake_release_source import fetch_from_env
@@ -460,7 +460,7 @@ class Updater:
 
 
 def _now() -> datetime:
-    return datetime.now(timezone.utc)
+    return datetime.now(UTC)
 
 
 def _app(versions: Versions | None, unknown: str = "the old version") -> str:

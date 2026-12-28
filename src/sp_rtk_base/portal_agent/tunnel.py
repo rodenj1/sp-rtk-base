@@ -120,7 +120,7 @@ async def connect_websocket(
         extra["ssl"] = ssl
     try:
         return await _connect(url, headers, extra)
-    except (OSError, asyncio.TimeoutError):
+    except (TimeoutError, OSError):
         if address is not None and names is not None:
             names.forget(host)
         raise
@@ -308,7 +308,7 @@ class TunnelClient:
             )
             self._set("closed")
             return Failed(_retry_after(exc.response.headers.get("Retry-After")))
-        except (OSError, asyncio.TimeoutError, WebSocketException) as exc:
+        except (TimeoutError, OSError, WebSocketException) as exc:
             logger.warning("Couldn't open the tunnel: %s", exc)
             self._set("closed")
             return Failed()

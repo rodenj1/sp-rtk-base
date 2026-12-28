@@ -8,7 +8,7 @@ Covers:
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from unittest.mock import AsyncMock, MagicMock
 
 import pytest
@@ -515,7 +515,7 @@ class TestBaseStationPositionModel:
         assert pos.surveyed_at is None
 
     def test_with_all_fields(self) -> None:
-        now = datetime.now(tz=timezone.utc)
+        now = datetime.now(tz=UTC)
         pos = BaseStationPosition(
             name="Full",
             latitude=47.5,

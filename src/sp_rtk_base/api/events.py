@@ -72,7 +72,7 @@ async def websocket_events(
                     timeout=5.0,
                 )
                 await websocket.send_json(event_dict)
-            except asyncio.TimeoutError:
+            except TimeoutError:
                 # Send keepalive ping — but catch the disconnect race
                 # described above instead of letting it surface as a
                 # logger.exception() at the outer level.

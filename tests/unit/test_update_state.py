@@ -9,7 +9,7 @@ request and writes ``status.json``. Both go through
 from __future__ import annotations
 
 import json
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
@@ -113,7 +113,7 @@ class TestFormat:
                 error="0.10.1 didn't answer",
                 rolled_back=False,
                 rollback_error="0.9.0 didn't answer either",
-                finished_at=datetime(2026, 10, 7, 14, 4, tzinfo=timezone.utc),
+                finished_at=datetime(2026, 10, 7, 14, 4, tzinfo=UTC),
             )
         )
 
@@ -124,7 +124,7 @@ class TestFormat:
         assert on_disk["finished"].startswith("2026-10-07T14:04:00")
         assert on_disk["rollback_error"] == "0.9.0 didn't answer either"
         assert status is not None
-        assert status.finished_at == datetime(2026, 10, 7, 14, 4, tzinfo=timezone.utc)
+        assert status.finished_at == datetime(2026, 10, 7, 14, 4, tzinfo=UTC)
         assert status.finished
 
     def test_a_status_from_before_rollback_reads(self, tmp_path: Path) -> None:

@@ -5,7 +5,7 @@ from __future__ import annotations
 import asyncio
 import tempfile
 from collections.abc import Iterator
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import pytest
@@ -114,7 +114,7 @@ async def test_pairing_shows_the_code_its_expiry_and_where_to_approve(
     assert view.headline == "Pairing"
     assert view.code == "BCDF-GHJK"
     assert view.approve_url == "https://p/claim?code=BCDFGHJK"
-    assert view.expires_at == datetime(2026, 1, 1, 12, 10, tzinfo=timezone.utc)
+    assert view.expires_at == datetime(2026, 1, 1, 12, 10, tzinfo=UTC)
     assert not view.can_connect
     assert "Approve on Portal" in view.detail
 
@@ -169,7 +169,7 @@ async def test_a_failed_pairing_says_why_and_offers_connect_again(
     ("seconds", "text"), [(600, "10:00"), (599.4, "9:59"), (5, "0:05"), (-3, "0:00")]
 )
 def test_countdown(seconds: float, text: str) -> None:
-    now = datetime(2026, 1, 1, 12, 0, tzinfo=timezone.utc)
+    now = datetime(2026, 1, 1, 12, 0, tzinfo=UTC)
 
     assert countdown(now + timedelta(seconds=seconds), now) == text
 
@@ -397,7 +397,7 @@ async def test_the_real_agent_answers_un_claim(sock_path: Path) -> None:
 
 
 def _live(who: str) -> RemoteSession:
-    return RemoteSession(who=who, since=datetime(2026, 1, 1, 12, tzinfo=timezone.utc))
+    return RemoteSession(who=who, since=datetime(2026, 1, 1, 12, tzinfo=UTC))
 
 
 def test_the_remote_session_banner_names_everyone_on_a_remote_session() -> None:

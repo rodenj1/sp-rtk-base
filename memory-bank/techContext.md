@@ -195,20 +195,20 @@ from sp_rtk_base_relay.exceptions import ServiceError, ConfigurationError
 
 ### Key API Methods
 ```python
-engine = RelayEngine(input_config)    # Create (stopped)
-engine.start(destinations)            # Start relay
-engine.stop()                         # Stop relay (releases serial port)
-engine.is_running                     # bool property
+engine = RelayEngine(input_config)  # Create (stopped)
+engine.start(destinations)  # Start relay
+engine.stop()  # Stop relay (releases serial port)
+engine.is_running  # bool property
 
-engine.add_destination(config)        # Hot-add → returns name
-engine.remove_destination(name)       # Hot-remove
-engine.start_destination(name)        # Resume paused destination
-engine.stop_destination(name)         # Pause destination
-engine.get_destination_names()        # List all names
+engine.add_destination(config)  # Hot-add → returns name
+engine.remove_destination(name)  # Hot-remove
+engine.start_destination(name)  # Resume paused destination
+engine.stop_destination(name)  # Pause destination
+engine.get_destination_names()  # List all names
 
-engine.get_status()                   # → RelayStatus (frozen snapshot)
-engine.subscribe_events()             # → EventSubscription
-engine.get_recent_events(count)       # → list[RelayEvent] from ring buffer
+engine.get_status()  # → RelayStatus (frozen snapshot)
+engine.subscribe_events()  # → EventSubscription
+engine.get_recent_events(count)  # → list[RelayEvent] from ring buffer
 ```
 
 ## FastAPI + NiceGUI Integration
@@ -227,9 +227,11 @@ from nicegui import app, ui
 # FastAPI app is accessible via nicegui's app object
 # Or create FastAPI first and mount NiceGUI on it
 
+
 @app.get("/api/relay/status")
 async def get_status():
     return relay_service.get_status()
+
 
 @ui.page("/")
 def dashboard():
@@ -314,6 +316,7 @@ settings:
 # FastAPI handlers are async
 # Bridge with asyncio.to_thread()
 
+
 async def start_relay():
     await asyncio.to_thread(engine.start, destinations)
 ```
@@ -324,12 +327,14 @@ async def start_relay():
 # WebSocket handler is async
 # Bridge with daemon thread + asyncio.Queue
 
+
 def _consume_events(sub, queue):
     """Daemon thread."""
     while not sub.is_closed:
         event = sub.get_event(timeout=1.0)
         if event:
             queue.put_nowait(event)
+
 
 async def ws_handler(websocket):
     """Async WebSocket handler."""
@@ -349,6 +354,7 @@ def mock_engine():
     engine.get_status.return_value = mock_relay_status()
     return engine
 
+
 def test_start_relay(mock_engine):
     service = RelayService(engine=mock_engine)
     service.start_relay(input_config, destinations)
@@ -358,6 +364,7 @@ def test_start_relay(mock_engine):
 ### API Tests (FastAPI TestClient)
 ```python
 from fastapi.testclient import TestClient
+
 
 def test_get_status(client: TestClient, mock_relay_service):
     response = client.get("/api/relay/status")

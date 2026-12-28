@@ -10,7 +10,7 @@ confused with the setup-AP captive portal (``services/net_provision``).
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from nicegui import ui
 
@@ -90,9 +90,7 @@ async def portal_page() -> None:
         def tick() -> None:
             view = shown[0]
             if clock[0] is not None and view and view.expires_at:
-                clock[0].set_text(
-                    countdown(view.expires_at, datetime.now(timezone.utc))
-                )
+                clock[0].set_text(countdown(view.expires_at, datetime.now(UTC)))
 
         def render(view: PortalView) -> None:
             if view == shown[0]:

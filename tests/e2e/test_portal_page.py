@@ -8,7 +8,7 @@ offering "Connect to Portal". Tests script what it answers next.
 from __future__ import annotations
 
 import re
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import pytest
 from playwright.sync_api import Page, expect
@@ -17,7 +17,7 @@ from tests.fixtures.fake_agent_socket import FakeAgentSocket
 
 
 def _pairing(base_url: str) -> dict[str, object]:
-    expires = datetime.now(timezone.utc) + timedelta(minutes=10)
+    expires = datetime.now(UTC) + timedelta(minutes=10)
     return {
         "state": "pairing",
         "user_code": "BCDFGHJK",

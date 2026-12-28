@@ -1,7 +1,7 @@
 """The page's NiceGUI elements, for the e2e tests that check a refresh
 updates the page in place (rtk_development#177).
 
-A snapshot maps each element's id (``c<N>``) to what identifies it to a
+A snapshot maps each element's id (``ng-<N>``) to what identifies it to a
 reader: the ``data-testid`` it or its nearest ancestor carries, its
 classes and a short excerpt of its text. When a check fails, the message
 names each created and deleted element from these, so the failure says
@@ -26,7 +26,7 @@ from playwright.sync_api import Error, Page
 _SNAPSHOT_JS = """() => {
     window.__e2eDocument ||= String(performance.timeOrigin) + '/' + Math.random();
     const elements = Array.from(document.querySelectorAll('[id]'))
-        .filter(e => /^c\\d+$/.test(e.id))
+        .filter(e => /^ng-\\d+$/.test(e.id))
         .map(e => {
             const own = e.getAttribute('data-testid');
             const near = own ? null : e.closest('[data-testid]');
@@ -102,7 +102,7 @@ def snapshot(page: Page) -> Snapshot:
 
 
 def _by_number(ids: set[str]) -> list[str]:
-    return sorted(ids, key=lambda i: int(i[1:]))
+    return sorted(ids, key=lambda i: int(i.removeprefix("ng-")))
 
 
 def describe_change(baseline: Snapshot, current: Snapshot) -> str:

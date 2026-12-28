@@ -16,6 +16,7 @@ import threading
 import time
 from collections.abc import Callable, Generator
 from contextlib import AbstractContextManager
+from datetime import UTC
 from typing import Any, Literal, cast
 
 import serial  # type: ignore[import-untyped]
@@ -2073,7 +2074,7 @@ class UbloxDriver(GpsReceiverDriver):
         its RTCM MSM output, so the same sky reads the same in survey-in
         and in Relay mode.  Only polls; never writes configuration.
         """
-        from datetime import datetime, timezone
+        from datetime import datetime
 
         with self._lock:
             self._require_connection()
@@ -2128,9 +2129,7 @@ class UbloxDriver(GpsReceiverDriver):
                 )
             )
 
-        return SignalSnapshot(
-            captured_at=datetime.now(timezone.utc), signals=tuple(signals)
-        )
+        return SignalSnapshot(captured_at=datetime.now(UTC), signals=tuple(signals))
 
     def _poll_nav_locked(self, identity: str) -> object:
         """Poll one NAV message and return its reply (must hold ``self._lock``).
@@ -2162,7 +2161,7 @@ class UbloxDriver(GpsReceiverDriver):
 
     def _parse_nav_pvt(self, parsed: object) -> GpsPosition:
         """Parse a NAV-PVT message into a GpsPosition model."""
-        from datetime import datetime, timezone
+        from datetime import datetime
 
         # Fix type
         fix_type_raw = int(getattr(parsed, "fixType", 0))
@@ -2216,9 +2215,7 @@ class UbloxDriver(GpsReceiverDriver):
             nano = int(getattr(parsed, "nano", 0))
             if year >= 2000:
                 micro = max(0, nano // 1000)
-                ts = datetime(
-                    year, month, day, hour, minute, second, micro, tzinfo=timezone.utc
-                )
+                ts = datetime(year, month, day, hour, minute, second, micro, tzinfo=UTC)
         except (ValueError, OverflowError):
             pass
 

@@ -115,7 +115,7 @@ def test_delete_destination_confirmation_flow(
     # destination name to disambiguate when the page has multiple
     # cards.
     row = page.locator(f"div:has-text('{name}')").first
-    row.locator("button:has(i.q-icon:text('delete'))").first.click()
+    row.locator("button:has(i.q-icon:has-text('delete'))").first.click()
 
     # Confirmation dialog.
     expect(page.locator(f"text=Delete destination '{name}'?").first).to_be_visible(

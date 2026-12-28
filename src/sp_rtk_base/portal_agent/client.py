@@ -37,7 +37,7 @@ async def _hang_up(writer: asyncio.StreamWriter) -> None:
     writer.close()
     try:
         await asyncio.wait_for(writer.wait_closed(), TIMEOUT_S)
-    except (OSError, asyncio.TimeoutError):
+    except (TimeoutError, OSError):
         pass  # Closed as far as we're concerned: the reply is all we needed.
 
 
@@ -50,13 +50,13 @@ async def _request(
         )
     except (FileNotFoundError, ConnectionRefusedError) as exc:
         raise AgentUnavailableError("The Portal agent is not running") from exc
-    except (OSError, asyncio.TimeoutError) as exc:
+    except (TimeoutError, OSError) as exc:
         raise AgentUnavailableError(f"Couldn't reach the Portal agent: {exc}") from exc
     try:
         writer.write((json.dumps(request) + "\n").encode())
         await writer.drain()
         line = await asyncio.wait_for(reader.readline(), timeout)
-    except (OSError, asyncio.TimeoutError) as exc:
+    except (TimeoutError, OSError) as exc:
         raise AgentUnavailableError(f"The Portal agent didn't answer: {exc}") from exc
     finally:
         await _hang_up(writer)

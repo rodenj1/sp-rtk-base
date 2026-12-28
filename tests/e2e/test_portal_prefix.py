@@ -59,7 +59,7 @@ def test_drawer_link_stays_behind_the_prefix(page: Page, portal: PortalProxy) ->
     page.goto(f"{portal.url}{portal.prefix}/")
     expect(page.locator("text=Dashboard").first).to_be_visible(timeout=15_000)
 
-    page.locator("button:has(i:text('menu'))").first.click()
+    page.locator("button:has(i.q-icon:has-text('menu'))").first.click()
     page.locator(f'a[href="{portal.prefix}/survey"]').first.click()
 
     expect(page).to_have_url(f"{portal.url}{portal.prefix}/survey")

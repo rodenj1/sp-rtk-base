@@ -12,7 +12,7 @@ every signal here is one it puts in its corrections.
 from __future__ import annotations
 
 import logging
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any, cast
 
 from pyrtcm import RTCMReader, parse_msm  # type: ignore[import-untyped]
@@ -90,7 +90,7 @@ class MsmSnapshotAssembler:
 
     def _close(self) -> SignalSnapshot:
         snapshot = SignalSnapshot(
-            captured_at=datetime.now(timezone.utc), signals=tuple(self._signals)
+            captured_at=datetime.now(UTC), signals=tuple(self._signals)
         )
         self.reset()
         return snapshot

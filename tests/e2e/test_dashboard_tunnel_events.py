@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import tempfile
 from collections.abc import Iterator
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import pytest
@@ -53,7 +53,7 @@ def _connected(*events: dict[str, str]) -> dict[str, object]:
 
 def _event(event_id: str, event: str) -> dict[str, str]:
     # Newer than anything else in the log, so it shows at the top.
-    at = datetime.now(timezone.utc) + timedelta(hours=1)
+    at = datetime.now(UTC) + timedelta(hours=1)
     return {"id": event_id, "event": event, "at": at.isoformat()}
 
 

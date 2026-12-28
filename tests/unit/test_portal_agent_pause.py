@@ -11,7 +11,7 @@ from __future__ import annotations
 import asyncio
 import tempfile
 from collections.abc import AsyncIterator, Iterator
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 
 import pytest
@@ -234,7 +234,7 @@ async def test_the_status_lists_the_live_remote_sessions_the_portal_reports(
     [op, sam] = status.sessions
     assert (op.who, op.since, op.shared) == (
         "op@example.com",
-        datetime(2026, 1, 1, 12, 0, 5, tzinfo=timezone.utc),
+        datetime(2026, 1, 1, 12, 0, 5, tzinfo=UTC),
         False,
     )
     assert (sam.who, sam.shared) == ("sam@example.com", True)
@@ -359,8 +359,8 @@ async def test_each_remote_session_start_and_end_is_recorded_once(
         ("session_ended", "sam@example.com", "True", "revoked"),
     ]
     started, _, ended = status.remote_events
-    assert started.at == datetime(2026, 1, 1, 12, 0, 5, tzinfo=timezone.utc)
-    assert ended.at == datetime(2026, 1, 1, 12, 1, 30, tzinfo=timezone.utc)
+    assert started.at == datetime(2026, 1, 1, 12, 0, 5, tzinfo=UTC)
+    assert ended.at == datetime(2026, 1, 1, 12, 1, 30, tzinfo=UTC)
     assert [s.id for s in status.sessions] == ["7"]
     assert len({e.id for e in status.remote_events}) == 3
 

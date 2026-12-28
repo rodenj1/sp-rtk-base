@@ -14,7 +14,7 @@ import asyncio
 import time
 import types
 from collections.abc import AsyncIterator
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
 import httpcore
 import pytest
@@ -85,7 +85,7 @@ class Clock:
     """The agent's clock and httpcore's, moved on together."""
 
     def __init__(self, monkeypatch: pytest.MonkeyPatch) -> None:
-        self.at = datetime(2026, 1, 1, 12, tzinfo=timezone.utc)
+        self.at = datetime(2026, 1, 1, 12, tzinfo=UTC)
         self._offset = 0.0
         fake = types.SimpleNamespace(monotonic=lambda: time.monotonic() + self._offset)
         monkeypatch.setattr(httpcore._async.http11, "time", fake)  # pyright: ignore[reportPrivateUsage]

@@ -131,7 +131,7 @@ def test_drawer_link_navigates_the_frame(top: Page, portal: PortalProxy) -> None
     _wait_connected(top)
     base = _base(top)
 
-    base.locator("button:has(i:text('menu'))").first.click()
+    base.locator("button:has(i.q-icon:has-text('menu'))").first.click()
     base.locator(f'a[href="{portal.prefix}/survey"]').first.click()
 
     _frame(top).wait_for_url(f"{portal.url}{portal.prefix}/survey", timeout=15_000)

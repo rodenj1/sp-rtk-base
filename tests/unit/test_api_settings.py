@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 from fastapi.testclient import TestClient
 
@@ -238,7 +238,7 @@ class TestPutInputCannotMintAProvenPin:
                 source="bluetooth",
                 config={"mac_address": "AA:BB:CC:DD:EE:FF", "pin": "1234"},
                 proven_pin="1234",
-                pin_proven_at=datetime.now(timezone.utc),
+                pin_proven_at=datetime.now(UTC),
             ),
             corroborate=lambda mac, pin: True,
         )
@@ -270,7 +270,7 @@ class TestPutInputCannotMintAProvenPin:
                 source="bluetooth",
                 config={"mac_address": "AA:BB:CC:DD:EE:FF", "pin": "1234"},
                 proven_pin="1234",
-                pin_proven_at=datetime.now(timezone.utc),
+                pin_proven_at=datetime.now(UTC),
             ),
             corroborate=lambda mac, pin: True,
         )

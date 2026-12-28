@@ -11,7 +11,7 @@ never ends on its own, so only a cancellation stops it.
 from __future__ import annotations
 
 import asyncio
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
 
 import pytest
@@ -68,7 +68,7 @@ async def held(ws: DroppingWebSocket, sleep: LingeringSleep) -> TunnelClient:
 
     client = TunnelClient(
         headers=lambda url, nonce: {},
-        now=lambda: datetime.now(timezone.utc),
+        now=lambda: datetime.now(UTC),
         sleep=sleep,
         connect=connect,
     )

@@ -103,7 +103,7 @@ def test_a_new_source_is_saved_selected_and_its_password_never_shown(
 
     _create_in_dialog(page, "my-caster")
 
-    expect(page.get_by_test_id("correction-source-select")).to_contain_text("my-caster")
+    expect(page.get_by_test_id("correction-source-select")).to_have_value("my-caster")
     listed = _sources(page, api_base_url)
     assert [s["name"] for s in listed["sources"]] == ["my-caster"]
     assert listed["sources"][0]["has_password"] is True
@@ -172,4 +172,4 @@ def test_the_last_used_source_is_preselected_on_return(
     _open_survey(page, base_url)
     page.get_by_role("button", name="Corrected (cm-level)").click()
 
-    expect(page.get_by_test_id("correction-source-select")).to_contain_text("second")
+    expect(page.get_by_test_id("correction-source-select")).to_have_value("second")

@@ -24,7 +24,7 @@ of :mod:`sp_rtk_base.update`.
 from __future__ import annotations
 
 import os
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Final, Literal, get_args
 
@@ -136,7 +136,7 @@ an Update runs."""
 
 
 def _now() -> datetime:
-    return datetime.now(timezone.utc)
+    return datetime.now(UTC)
 
 
 class Versions(BaseModel):

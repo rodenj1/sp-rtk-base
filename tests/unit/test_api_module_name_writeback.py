@@ -17,7 +17,7 @@ from __future__ import annotations
 
 import threading
 from collections.abc import Iterator
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from functools import partial
 from importlib import import_module
 from pathlib import Path
@@ -54,7 +54,7 @@ bt_mod = import_module("sp_rtk_base.services.bluetooth_service")
 
 BLUETOOTH = {"vendor": "ublox", "link": {"kind": "bluetooth"}}
 OTHER_MAC = "00:1A:7D:DA:71:13"
-PROVEN_AT = datetime(2026, 11, 1, 12, 0, tzinfo=timezone.utc)
+PROVEN_AT = datetime(2026, 11, 1, 12, 0, tzinfo=UTC)
 
 
 @pytest.fixture()

@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import math
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 
 def countdown_label(expires_at: datetime, now: datetime | None = None) -> str | None:
@@ -19,7 +19,7 @@ def countdown_label(expires_at: datetime, now: datetime | None = None) -> str | 
         ``"0s"`` — a countdown that reads zero while the button still
         works would be worse than none at all.
     """
-    moment = now or datetime.now(timezone.utc)
+    moment = now or datetime.now(UTC)
     remaining = (expires_at - moment).total_seconds()
     if remaining <= 0:
         return None

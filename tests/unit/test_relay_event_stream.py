@@ -62,7 +62,7 @@ async def received(stream: EventStream, quiet: float = 0.3) -> list[str]:
     while True:
         try:
             event = await asyncio.wait_for(stream.get(), quiet)
-        except asyncio.TimeoutError:
+        except TimeoutError:
             return types
         types.append(event["event_type"])
 

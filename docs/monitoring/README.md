@@ -250,7 +250,7 @@ are all gauges that update on each scrape of `/metrics`.
 | Metric | Type | Unit | Labels | Value |
 |---|---|---|---|---|
 | `sp_rtk_base_input_info` | gauge (info-style) | — | `kind` | always 1; `kind` is the active Input profile's type (`bluetooth`, `serial` or `tcp`); absent with no Input profile |
-| `sp_rtk_base_build_info` | gauge (info-style) | — | `version` | always 1; `version` is the installed sp-rtk-base version; always present |
+| `sp_rtk_base_build_info` | gauge (info-style) | — | `version`, `python_version` | always 1; `version` is the installed sp-rtk-base version, `python_version` the interpreter running it (e.g. `3.13.5`); always present |
 | `process_*` (standard set) | various | various | none | the client library's standard process metrics for the app's own process: `process_cpu_seconds_total`, `process_resident_memory_bytes`, `process_virtual_memory_bytes`, `process_start_time_seconds`, `process_open_fds`, `process_max_fds` |
 
 An info-style metric's series *is* its value: join on it, or read its
@@ -268,7 +268,7 @@ scrape. They cover only the app's own process, never the host.
 # The app's CPU use, as a share of one core
 rate(process_cpu_seconds_total{base="home"}[5m])
 
-# Which version each base runs
+# Which version (and Python) each base runs
 sp_rtk_base_build_info
 ```
 

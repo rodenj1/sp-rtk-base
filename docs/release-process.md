@@ -107,9 +107,9 @@ For every release (e.g. `0.2.0`, `0.3.0`, …):
 7. **Watch the `Release` workflow run** under the **Actions** tab.
    It will:
    1. Verify the tag matches `pyproject.toml`.
-   2. Run lint + the full test matrix (Python 3.10 / 3.11 / 3.12 / 3.13).
+   2. Run lint + the full test matrix (Python 3.11 / 3.12 / 3.13).
    3. Build sdist + wheel, validate metadata with `twine check`.
-   4. Smoke-test the wheel: `pip install` it into a plain Python 3.10
+   4. Smoke-test the wheel: `pip install` it into a plain Python 3.11
       venv (no uv), with its dependencies from PyPI, then import it and
       load every console script.
    5. Upload to PyPI via OIDC.

@@ -48,7 +48,7 @@ import random
 import time
 from collections import deque
 from collections.abc import Iterable
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import TYPE_CHECKING
 
 from sp_rtk_base.models.device_models import (
@@ -935,7 +935,7 @@ class FakeGpsDriver(GpsReceiverDriver):
             speed_m_s=0.0,
             heading_deg=0.0,
             pdop=0.8,
-            timestamp=datetime.now(timezone.utc),
+            timestamp=datetime.now(UTC),
         )
 
     @property
@@ -1032,7 +1032,7 @@ class FakeGpsDriver(GpsReceiverDriver):
         if self._signal_poll_error is not None:
             raise self._signal_poll_error
         return SignalSnapshot(
-            captured_at=datetime.now(timezone.utc),
+            captured_at=datetime.now(UTC),
             signals=self._signals,
         )
 

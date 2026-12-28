@@ -7,6 +7,7 @@ real scrape.
 from __future__ import annotations
 
 import importlib.metadata
+import platform
 from unittest.mock import MagicMock
 
 import pytest
@@ -51,11 +52,19 @@ def _samples(body: str, name: str) -> list[tuple[dict[str, str], float]]:
 
 
 class TestBuildInfo:
-    def test_build_info_is_one_with_the_installed_package_version(self) -> None:
+    def test_build_info_is_one_with_the_installed_package_and_python_versions(
+        self,
+    ) -> None:
         samples = _samples(_scrape(), "sp_rtk_base_build_info")
 
         assert samples == [
-            ({"version": importlib.metadata.version("sp-rtk-base")}, 1.0)
+            (
+                {
+                    "version": importlib.metadata.version("sp-rtk-base"),
+                    "python_version": platform.python_version(),
+                },
+                1.0,
+            )
         ]
 
 

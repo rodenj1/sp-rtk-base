@@ -9,7 +9,7 @@ Covers:
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, MagicMock
 
@@ -96,7 +96,7 @@ class TestGpsPositionModel:
         assert pos.timestamp is None
 
     def test_full_construction(self) -> None:
-        ts = datetime(2026, 4, 14, 12, 0, 0, tzinfo=timezone.utc)
+        ts = datetime(2026, 4, 14, 12, 0, 0, tzinfo=UTC)
         pos = GpsPosition(
             fix_type=GpsFixType.FIX_3D,
             rtk_status="fixed",

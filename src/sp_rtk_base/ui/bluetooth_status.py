@@ -27,7 +27,7 @@ Stage, and the two Warnings still refuse to share wording.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Literal
 
 from sp_rtk_base.models.bluetooth_models import (
@@ -234,7 +234,7 @@ class HeldGreen:
         # not mistaken for a change of PIN.
         if self.mac_address != mac_address or self.pin != normalize_pin(pin):
             return "edited"
-        moment = now or datetime.now(timezone.utc)
+        moment = now or datetime.now(UTC)
         if moment >= self.result.expires_at:
             return "expired"
         return None

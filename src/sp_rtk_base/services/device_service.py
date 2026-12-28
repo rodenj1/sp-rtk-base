@@ -1021,12 +1021,17 @@ class DeviceService:
                 "Active driver does not support CFG-RST diagnostics "
                 "(only u-blox drivers do)."
             )
-        return await asyncio.to_thread(
-            driver.send_cfg_rst_diagnostic,  # type: ignore[attr-defined]
-            reset_mode,
-            wait_seconds,
-            bbr_bits,
-            read_after_state,
+        # The driver method is untyped here (hasattr check), so mypy >= 2.5
+        # sees Any; pin the return to the documented tuple.
+        return cast(
+            "tuple[SurveyInProgress, SurveyInProgress | None, bytes]",
+            await asyncio.to_thread(
+                driver.send_cfg_rst_diagnostic,  # type: ignore[attr-defined]
+                reset_mode,
+                wait_seconds,
+                bbr_bits,
+                read_after_state,
+            ),
         )
 
     async def cancel_survey_in(self) -> None:

@@ -9,6 +9,33 @@ Commit messages follow [Conventional Commits 1.0.0](https://www.conventionalcomm
 the changelog can be regenerated automatically via `uv run cz bump`.
 
 
+## v0.16.0 (2026-12-29)
+
+### Changed
+
+- **Requires Python 3.11 or newer** (was 3.10). Every base runs Python 3.13
+  on Debian 13 Trixie, so none is affected; Ubuntu 22.04's Python 3.10 is
+  no longer supported.
+- **NiceGUI 4** (from 3.12), with Quasar 2.35, FastAPI 0.170 and uvicorn
+  0.58. Menus now stay attached while the page scrolls, and dialogs close
+  on mouse-down outside them.
+
+### Added
+
+- **`sp_rtk_base_build_info` has a `python_version` label**, the Python
+  running the app (e.g. `3.13.5`), so `/metrics` shows each base's Python.
+
+### Fixed
+
+- **Dependencies moved off yanked pyubx2 / pyrtcm / pynmeagps releases**
+  (#323): floors are now pyubx2>=1.4.3 and pyrtcm>=1.2.4, and pyrtcm maps
+  GLONASS slots 25-29.
+- **Security floors on transitive dependencies**: aiohttp>=3.14.4,
+  anyio>=4.14.2, certifi>=2026.10.18, lxml-html-clean>=0.4.7,
+  multidict>=6.9.1, python-engineio>=4.13.2, python-multipart>=0.0.31,
+  python-socketio>=5.16.2, starlette>=1.3.1. Pip ignores `uv.lock`, so
+  floors are the only way these fixes reach a base.
+
 ## v0.15.2 (2026-12-01)
 
 ### Fixed

@@ -72,6 +72,13 @@ def _write(path: Path, reading: HostReading) -> None:
     path.write_text(reading.model_dump_json())
 
 
+def _expect_wlan0_only(page: Page) -> None:
+    """Wait out the last test's links: the page may open on the server's
+    previous sample, and the sample that drops eth0 re-creates the columns,
+    detaching whatever a hover is holding."""
+    expect(page.get_by_test_id("network-link-eth0")).to_have_count(0, timeout=SOON_MS)
+
+
 def _expect_wifi_details_dashed(page: Page) -> None:
     """wlan0's Wi-Fi link, network, band and bitrate read "—", with no
     old value left showing."""
@@ -338,6 +345,7 @@ def test_a_disconnected_wifi_link_shows_a_dash_with_why_on_hover(
     _write(network_links, reading(WLAN0, WLAN0_ASSOCIATED))
     page.goto(f"{base_url}/")
     strength = page.get_by_test_id("network-link-wlan0-strength")
+    _expect_wlan0_only(page)
     expect(strength).to_contain_text("Good", timeout=SOON_MS)
 
     _write(
@@ -378,6 +386,7 @@ def test_a_metric_with_nothing_to_explain_shows_no_tooltip_on_hover(
     )
     page.goto(f"{base_url}/")
     metric = page.get_by_test_id(f"network-link-wlan0-{field}")
+    _expect_wlan0_only(page)
     expect(page.get_by_test_id("network-link-wlan0-strength")).to_contain_text(
         "Good", timeout=SOON_MS
     )
